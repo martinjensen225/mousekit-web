@@ -105,6 +105,10 @@ function showDevice(dev) {
       lines.push(`  ${ch.name}: ${ok ? 'reachable' : ch.optional ? 'not seen (optional)' : 'NOT reachable'}`);
     }
     html += '</table>';
+    if (known.channels.some(ch => !ch.optional && !all.some(ch.match))) {
+      html += '<p class="warn">If the dialog listed this device more than once, click <b>Pick devices…</b> again and ' +
+        'pick its other entries. If none of them has it, the browser blocks this channel.</p>';
+    }
   }
   html += '</div>';
   results.set(key, { html, lines });
