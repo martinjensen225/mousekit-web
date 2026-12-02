@@ -1,0 +1,38 @@
+/* Colours from Mousekit's Theme.cs (Light and Dark palettes). */
+:root {
+  --window: #F3F4F6; --surface: #FFFFFF; --button: #F3F4F6; --button-hover: #E5E7EB; --border: #D1D5DB;
+  --text: #1F2328; --muted: #6B7280; --accent: #2F6FEB;
+  --ok: #1A7F37; --bad: #B42318; --warn-back: #FFF4D6; --warn-text: #664800; --note-back: #E2EEFC; --note-text: #183E78;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window: #16181D; --surface: #1C1E24; --button: #272A32; --button-hover: #31353E; --border: #363A44;
+    --text: #E4E6EB; --muted: #9BA0AB; --accent: #5B8DEF;
+    --ok: #4AC26B; --bad: #F47067; --warn-back: #3D3418; --warn-text: #F0D58C; --note-back: #1B2A40; --note-text: #BFD5F5;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--window); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; }
+.note { background: var(--note-back); color: var(--note-text); padding: 10px 12px; border-radius: 6px; }
+.warn { background: var(--warn-back); color: var(--warn-text); padding: 10px 12px; border-radius: 6px; }
+.muted { color: var(--muted); }
+.ok { color: var(--ok); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; color: var(--text); background: var(--button); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+button:hover { background: var(--button-hover); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+td, th { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; }
+td:first-child { width: 190px; }
+.device { margin-top: 12px; overflow-x: auto; }
+.device h3 { font-size: 14px; margin: 0 0 4px; }
+code { font-family: Consolas, ui-monospace, monospace; }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mousekit Web · WebHID check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mousekit Web</h1>
+  <span class="muted">Phase 0: WebHID check</span>
+</header>
+
+<main>
+  <p class="note">
+    This page checks whether this browser lets Mousekit Web talk to your devices. It <b>sends nothing</b> to a device:
+    it never opens one, it only reads the list of HID channels the browser shows after you pick a device.
+  </p>
+
+  <section class="card">
+    <h2>1. Browser</h2>
+    <table id="browser"></table>
+  </section>
+
+  <section class="card">
+    <h2>2. Devices</h2>
+    <p>Click <b>Pick devices</b> and choose one device in the browser's dialog (repeat for each). Only Mousekit's
+      confirmed devices are offered; anything else, such as keyboards, isn't listed.</p>
+    <div class="row">
+      <button id="pick" class="primary">Pick devices…</button>
+      <button id="copy">Copy results</button>
+      <button id="forget">Forget allowed devices</button>
+    </div>
+    <p id="status" class="muted"></p>
+    <div id="devices"></div>
+  </section>
+</main>
+
+<script type="module" src="check.js"></script>
+</body>
+</html>
