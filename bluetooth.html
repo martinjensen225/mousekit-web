@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mousekit Web · Bluetooth check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mousekit Web</h1>
+  <span class="muted">Phase 0b: Bluetooth check</span>
+</header>
+<main>
+  <p class="note">
+    Checks whether Chrome can reach the Razer vendor service the Windows app reads the Naga V2 Pro through over
+    Bluetooth. It connects and <b>lists services only</b>: it sends no command to the mouse.
+  </p>
+  <section class="card">
+    <h2>1. Browser</h2>
+    <table id="browser"></table>
+  </section>
+  <section class="card">
+    <h2>2. Mouse</h2>
+    <p>Switch the mouse to Bluetooth and make sure it's paired with this PC (Windows Settings → Bluetooth). Then click
+      <b>Pick mouse…</b>. The dialog lists every Bluetooth device nearby; pick the Naga.</p>
+    <div class="row">
+      <button id="pick" class="primary">Pick mouse…</button>
+      <button id="copy">Copy results</button>
+    </div>
+    <p id="status" class="muted"></p>
+    <div id="out"></div>
+  </section>
+  <p class="muted"><a href="./">HID check</a></p>
+</main>
+<script type="module" src="bluetooth.js"></script>
+</body>
+</html>
