@@ -106,8 +106,8 @@ function showDevice(dev) {
     }
     html += '</table>';
     if (known.channels.some(ch => !ch.optional && !all.some(ch.match))) {
-      html += '<p class="warn">If the dialog listed this device more than once, click <b>Pick devices…</b> again and ' +
-        'pick its other entries. If none of them has it, the browser blocks this channel.</p>';
+      html += '<p class="warn">The browser didn\'t hand over this channel. Open <code>chrome://device-log</code> in a new ' +
+        'tab and copy the lines that mention this device: they show what the browser saw.</p>';
     }
   }
   html += '</div>';
